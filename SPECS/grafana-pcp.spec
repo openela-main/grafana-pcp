@@ -8,7 +8,7 @@
 
 Name:           grafana-pcp
 Version:        6.1.0
-Release:        2%{?dist}.3
+Release:        2%{?dist}.4
 Summary:        Performance Co-Pilot Grafana Plugin
 License:        Apache-2.0
 URL:            https://github.com/performancecopilot/grafana-pcp
@@ -43,6 +43,9 @@ Patch1002:      1002-vendor-fix-grpc-missing-authority-header.patch
 # https://issues.redhat.com/browse/RHEL-298670
 # https://github.com/klauspost/compress/commit/7f5d8528720c895a6106f201719f87eb030a565d
 Patch1003:      1003-vendor-fix-klauspost-compress-count-overflow.patch
+# https://issues.redhat.com/browse/RHEL-307600
+# https://github.com/golang/net/commit/57f4235f83712a299328015548240512213a3852
+Patch1004:      1004-vendor-fix-x-net-http2-trailer-header-limits.patch
 
 # Intersection of go_arches and nodejs_arches
 ExclusiveArch:  %{grafanapcp_arches}
@@ -195,6 +198,8 @@ bpftrace scripts from pmdabpftrace(1), as well as several dashboards.
 
 %patch -P 1003 -p1
 
+%patch -P 1004 -p1
+
 %build
 # Build frontend data sources
 %if %{compile_frontend}
@@ -252,6 +257,9 @@ yarn test
 
 
 %changelog
+* Thu Nov 19 2026 RHEL Packaging Agent <redhat-ymir-agent@redhat.com> - 6.1.0-2.4
+- CVE-2026-78659 grafana-pcp: net/http: Denial of Service via HTTP/2 trailer header memory exhaustion
+
 * Sun Nov 01 2026 RHEL Packaging Agent <redhat-ymir-agent@redhat.com> - 6.1.0-2.3
 - CVE-2026-116591 grafana-pcp: klauspost/compress: Denial of Service via crafted zstd compressed input
 
