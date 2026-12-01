@@ -8,7 +8,7 @@
 
 Name:           grafana-pcp
 Version:        5.1.1
-Release:        17%{?dist}.4
+Release:        17%{?dist}.5
 Summary:        Performance Co-Pilot Grafana Plugin
 License:        ASL 2.0
 URL:            https://github.com/performancecopilot/grafana-pcp
@@ -36,6 +36,8 @@ Patch3:         0003-fix-x-net-CVE.patch
 Patch1001:      1001-vendor-fix-idna-unicode-version-gate.patch
 # https://github.com/klauspost/compress/commit/7f5d8528720c895a6106f201719f87eb030a565d
 Patch1002:      1002-vendor-fix-klauspost-compress-CVE-2026-116591.patch
+# https://github.com/golang/net/commit/57f4235f83712a299328015548240512213a3852
+Patch1003:      1003-vendor-fix-x-net-CVE-2026-78659.patch
 
 # Intersection of go_arches and nodejs_arches
 ExclusiveArch:  %{grafanapcp_arches}
@@ -135,6 +137,7 @@ bpftrace scripts from pmdabpftrace(1), as well as several dashboards.
 
 %patch -P 1001 -p1
 %patch -P 1002 -p1
+%patch -P 1003 -p1
 
 %build
 # Build frontend data sources
@@ -193,6 +196,10 @@ yarn test
 
 
 %changelog
+* Wed Nov 18 2026 RHEL Packaging Agent <redhat-ymir-agent@redhat.com> - 5.1.1-17.5
+- CVE-2026-78659 grafana-pcp: net/http: Denial of Service via HTTP/2 trailer header memory exhaustion
+- Resolves RHEL-307689
+
 * Sun Nov 01 2026 RHEL Packaging Agent <redhat-ymir-agent@redhat.com> - 5.1.1-17.4
 - CVE-2026-116591 grafana-pcp: klauspost/compress: Denial of Service via crafted zstd compressed input
 - Resolves RHEL-298405
