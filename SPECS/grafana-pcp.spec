@@ -8,7 +8,7 @@
 
 Name:           grafana-pcp
 Version:        5.1.1
-Release:        21%{?dist}
+Release:        22%{?dist}
 Summary:        Performance Co-Pilot Grafana Plugin
 License:        ASL 2.0
 URL:            https://github.com/performancecopilot/grafana-pcp
@@ -38,6 +38,8 @@ Patch1001:      1001-vendor-fix-idna-unicode-version-gate.patch
 Patch1002:      1002-vendor-fix-klauspost-compress-CVE-2026-116591.patch
 # https://github.com/golang/net/commit/57f4235f83712a299328015548240512213a3852
 Patch1003:      1003-vendor-fix-x-net-http2-CVE-2026-78659.patch
+# https://github.com/golang/net/commit/5436351866a9b1a2d66b766e6d18fb801d1117c1
+Patch1004:      1004-vendor-fix-x-net-idna-CVE-2026-97044.patch
 
 # Intersection of go_arches and nodejs_arches
 ExclusiveArch: %{grafanapcp_arches}
@@ -141,6 +143,7 @@ bpftrace scripts from pmdabpftrace(1), as well as several dashboards.
 %patch -P 1001 -p1
 %patch -P 1002 -p1
 %patch -P 1003 -p1
+%patch -P 1004 -p1
 
 %build
 # Build frontend data sources
@@ -199,6 +202,11 @@ yarn test
 
 
 %changelog
+* Fri Dec 18 2026 RHEL Packaging Agent <redhat-ymir-agent@redhat.com> - 5.1.1-22
+- CVE-2026-97044 grafana-pcp: golang: Denial of Service via unrestricted DNS label length in Unicode hostname conversion
+- Resolves RHEL-335727
+- Resolves RHEL-334659
+
 * Tue Nov 24 2026 RHEL Packaging Agent <redhat-ymir-agent@redhat.com> - 5.1.1-21
 - CVE-2026-78659 grafana-pcp: net/http: Denial of Service via HTTP/2 trailer header memory exhaustion
 
