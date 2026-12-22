@@ -8,7 +8,7 @@
 
 Name:           grafana-pcp
 Version:        6.1.0
-Release:        2%{?dist}.4
+Release:        2%{?dist}.5
 Summary:        Performance Co-Pilot Grafana Plugin
 License:        Apache-2.0
 URL:            https://github.com/performancecopilot/grafana-pcp
@@ -46,6 +46,9 @@ Patch1003:      1003-vendor-fix-klauspost-compress-count-overflow.patch
 # https://issues.redhat.com/browse/RHEL-307600
 # https://github.com/golang/net/commit/57f4235f83712a299328015548240512213a3852
 Patch1004:      1004-vendor-fix-x-net-http2-trailer-header-limits.patch
+# https://issues.redhat.com/browse/RHEL-335732
+# https://github.com/golang/net/commit/5436351866a9b1a2d66b766e6d18fb801d1117c1
+Patch1005:      1005-vendor-fix-x-net-idna-punycode-label-length.patch
 
 # Intersection of go_arches and nodejs_arches
 ExclusiveArch:  %{grafanapcp_arches}
@@ -200,6 +203,8 @@ bpftrace scripts from pmdabpftrace(1), as well as several dashboards.
 
 %patch -P 1004 -p1
 
+%patch -P 1005 -p1
+
 %build
 # Build frontend data sources
 %if %{compile_frontend}
@@ -257,6 +262,10 @@ yarn test
 
 
 %changelog
+* Fri Dec 18 2026 RHEL Packaging Agent <redhat-ymir-agent@redhat.com> - 6.1.0-2.5
+- Resolves RHEL-335732: CVE-2026-97044 grafana-pcp: golang: Denial of Service via unrestricted DNS label length in Unicode hostname conversion
+- Resolves RHEL-334706
+
 * Thu Nov 19 2026 RHEL Packaging Agent <redhat-ymir-agent@redhat.com> - 6.1.0-2.4
 - CVE-2026-78659 grafana-pcp: net/http: Denial of Service via HTTP/2 trailer header memory exhaustion
 
